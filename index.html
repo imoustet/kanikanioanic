@@ -129,7 +129,7 @@
       left: -115px;
       top: 3px;
       font-size: 58px;
-      transition: left 0.42s ease-in-out;
+      transition: left 0.45s ease-in-out;
       cursor: pointer;
       z-index: 20;
       filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.35));
@@ -473,6 +473,15 @@
     let bgmStep = 0;
     let bgmMode = "normal";
 
+    const NORMAL_TIME = 55;
+    const HARD_START_TIME = 15;
+
+    const NORMAL_CRAB_STAY = 1600;
+    const HARD_CRAB_STAY = 1600;
+
+    const NORMAL_SPAWN_INTERVAL = 1250;
+    const HARD_SPAWN_INTERVAL = 650;
+
     const bgmPatterns = {
       normal: {
         stepMs: 170,
@@ -603,7 +612,7 @@
       initAudio();
 
       score = 0;
-      time = 55;
+      time = NORMAL_TIME;
       gameRunning = true;
       hardMode = false;
 
@@ -637,7 +646,7 @@
         time--;
         timeText.textContent = time;
 
-        if (time === 15) {
+        if (time === HARD_START_TIME) {
           startChobirichEvent();
           return;
         }
@@ -652,8 +661,8 @@
       clearInterval(crabTimer);
 
       crabTimer = setInterval(() => {
-        showRandomCrab(1, 1500);
-      }, 1250);
+        showRandomCrab(1, NORMAL_CRAB_STAY);
+      }, NORMAL_SPAWN_INTERVAL);
     }
 
     function startChobirichEvent() {
@@ -686,8 +695,8 @@
       startBgm("hard");
 
       crabTimer = setInterval(() => {
-        showRandomCrab(1, 1300);
-      }, 520);
+        showRandomCrab(1, HARD_CRAB_STAY);
+      }, HARD_SPAWN_INTERVAL);
 
       countdownTimer = setInterval(() => {
         time--;
